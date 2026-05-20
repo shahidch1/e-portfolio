@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>My E-Portfolio</title>
+<style>
+  /* ==========
+     BASIC RESET AND LAYOUT
+     ========== */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth; /* Enables smooth scrolling behavior */
+  }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background-color: #f5f7fa; /* Default background color */
+    color: #333;
+    padding-top: 100px; /* space for fixed headers */
+  }
+  /* ==========
+     NAME HEADER STYLING
+     ========== */
+  header#name-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #222a4d;
+    color: #ffd700;
+    text-align: center;
+    font-size: 2rem;
+    font-weight: bold;
+    padding: 15px 10px;
+    z-index: 1100;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    user-select: none;
+  }
+  /* ==========
+     NAVBAR STYLING - below name header
+     ========== */
+  nav {
+    position: fixed;
+    top: 60px; /* height of the name header */
+    left: 0;
+    width: 100%;
+    background-color: #1e1e2f; /* Navbar background color - customize here */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    z-index: 1000;
+  }
+  nav .container {
+    max-width: 1000px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+  }
+  nav .logo {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #f9f9f9; /* Navbar text color - customize */
+    cursor: default;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+  }
+  nav ul li {
+    margin-left: 2rem;
+  }
+  nav ul li a {
+    color: #f9f9f9;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+  }
+  nav ul li a:hover,
+  nav ul li a:focus {
+    color: #ffd700; /* Highlight color on hover/focus */
+  }
+  /* ==========
+     SECTIONS STYLING
+     ========== */
+  section {
+    padding: 100px 20px 80px; /* Top padding more to accommodate fixed headers */
+    max-width: 900px;
+    margin: auto;
+  }
+  /* Section headings */
+  section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: #1e1e2f;
+    border-bottom: 3px solid #ffd700; /* gold underline */
+    display: inline-block;
+    padding-bottom: 0.3rem;
+  }
+  /* Section paragraph text */
+  section p {
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+  }
+  /* ==========
+     CUSTOMIZATION TIPS (for students!)
+     ========== */
+  /* To change the page background color, edit the background-color below */
+  body.custom-bg {
+    background-color: #e0f7fa; /* example cyan background */
+  }
+  /* To change navbar background, edit nav { background-color: ... } above */
+  /* To change navbar text color, edit nav .logo and nav ul li a { color: ... } above */
+  /* To change font family, edit body { font-family: ... } */
+  /* To add your own fonts, you can link google fonts in the <head> if you want */
+  /* To change section background, add styles to section, e.g.
+     section#about { background-color: #FFF5F0; padding: 100px 20px; border-radius: 10px; } */
+  /* Images */
+  img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+  }
+  /* Video */
+  video {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+  }
+  /* ==========
+     CONTACT FORM STYLING
+     ========== */
+  form {
+    max-width: 500px;
+  }
+  form label {
+    display: block;
+    margin-top: 1rem;
+    font-weight: 600;
+  }
+  form input[type="text"],
+  form input[type="email"],
+  form textarea {
+    width: 100%;
+    padding: 0.5rem;
+    margin-top: 0.3rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 1rem;
+  }
+  form textarea {
+    resize: vertical;
+  }
+  form button {
+    margin-top: 1rem;
+    padding: 0.7rem 1.5rem;
+    border: none;
+    background-color: #1e1e2f;
+    color: #f9f9f9;
+    font-weight: 700;
+    font-size: 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  form button:hover,
+  form button:focus {
+    background-color: #ffd700;
+    color: #1e1e2f;
+  }
+  /* ==========
+     FOOTER
+     ========== */
+  footer {
+    text-align: center;
+    padding: 1rem;
+    background-color: #1e1e2f;
+    color: #f9f9f9;
+    font-size: 0.9rem;
+    margin-top: 50px;
+  }
+  /* Responsive adjustments */
+  @media (max-width: 600px) {
+    nav .container {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    nav ul {
+      flex-direction: column;
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+    nav ul li {
+      margin-left: 0;
+      margin-bottom: 0.5rem;
+    }
+  }
+</style>
+</head>
+<body>
+<header id="name-header" tabindex="-1">
+  Your Name Here
+</header>
+
+<nav>
+  <div class="container">
+    <div class="logo">MyPortfolio</div>
+    <ul>
+      <li><a href="#home" tabindex="1">Home</a></li>
+      <li><a href="#about" tabindex="2">About</a></li>
+      <li><a href="#projects" tabindex="3">Projects</a></li>
+      <li><a href="#skills" tabindex="4">Skills</a></li>
+      <li><a href="#contact" tabindex="5">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Home Section -->
+<section id="home" tabindex="-1">
+  <h2>Welcome to My Portfolio</h2>
+  <p>Hello! I am [Your Name]. Replace this text with your introduction.</p>
+  <p>You can add a professional photo here or a cool banner.</p>
+  <!-- Example image placeholder -->
+  <img src="https://via.placeholder.com/800x300?text=Your+Banner+Image" alt="Banner Image" />
+</section>
+
+<!-- About Section -->
+<section id="about" tabindex="-1">
+  <h2>About Me</h2>
+  <p>Replace this with your bio or background information. Talk about your education, interests, or goals.</p>
+  <p>You can add an image or video about yourself below.</p>
+  <!-- Example image -->
+  <img src="https://via.placeholder.com/400x300?text=Your+Photo" alt="Your Photo" />
+  <!-- Example video - replace src with your video path -->
+  <!--
+  <video controls>
+    <source src="your-video.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  -->
+</section>
+
+<!-- Projects Section -->
+<section id="projects" tabindex="-1">
+  <h2>My Projects</h2>
+  <p>Showcase your project titles, descriptions, and links here. Add images or demo videos.</p>
+  <ul>
+    <li><strong>Project 1:</strong> Description or link to your project.</li>
+    <li><strong>Project 2:</strong> Description or link.</li>
+    <li><strong>Project 3:</strong> Description or link.</li>
+  </ul>
+  <!-- Example project image gallery -->
+  <img src="https://via.placeholder.com/300x200?text=Project+1" alt="Project 1" />
+  <img src="https://via.placeholder.com/300x200?text=Project+2" alt="Project 2" />
+</section>
+
+<!-- Skills Section -->
+<section id="skills" tabindex="-1">
+  <h2>Skills</h2>
+  <p>List your skills, tools, or programming languages here.</p>
+  <ul>
+    <li>HTML, CSS, JavaScript</li>
+    <li>React, Vue, Angular (if applicable)</li>
+    <li>Python, Java, C++</li>
+    <li>Photoshop, Illustrator</li>
+  </ul>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" tabindex="-1">
+  <h2>Contact Me</h2>
+  <p>Use the form below to send me a message. I will get back to you as soon as possible.</p>
+
+  <form id="contactForm" novalidate>
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" placeholder="Your full name" required />
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" placeholder="your.email@example.com" required />
+
+    <label for="message">Message:</label>
+    <textarea id="message" name="message" rows="5" placeholder="Your message here..." required></textarea>
+
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<footer>
+  &copy; 2024 MyPortfolio. All rights reserved.
+</footer>
+
+<script>
+  // Simple client-side form validation and submission simulation
+  document.getElementById('contactForm').addEventListener('submit', function(event) {
+    event.preventDefault(); // Prevent actual form submission
+
+    // Get form elements
+    const name = this.name.value.trim();
+    const email = this.email.value.trim();
+    const message = this.message.value.trim();
+
+    // Basic validation
+    if (!name) {
+      alert('Please enter your name.');
+      this.name.focus();
+      return;
+    }
+    if (!email) {
+      alert('Please enter your email.');
+      this.email.focus();
+      return;
+    }
+    // Simple email pattern check
+    const emailPattern = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+    if (!emailPattern.test(email)) {
+      alert('Please enter a valid email address.');
+      this.email.focus();
+      return;
+    }
+    if (!message) {
+      alert('Please enter your message.');
+      this.message.focus();
+      return;
+    }
+    // If validation passes, simulate successful submission
+    alert(`Thank you, ${name}! Your message has been sent.`);
+
+    // Clear the form
+    this.reset();
+  });
+</script>
+
+</body>
+</html>
